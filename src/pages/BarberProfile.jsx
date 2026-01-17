@@ -60,9 +60,9 @@ const generateTimeSlots = () => {
 
 const BarberProfile = () => {
   const { barberId } = useParams();
-  const [selectedService, setSelectedService] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
-  const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedService, setSelectedService] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [selectedTime, setSelectedTime] = useState(null);
   const [timeSlots] = useState(generateTimeSlots());
 
   const [customerDetails, setCustomerDetails] = useState({
