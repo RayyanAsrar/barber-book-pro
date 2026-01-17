@@ -8,12 +8,10 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
-type Role = "customer" | "barber";
-
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [role, setRole] = useState<Role>("customer");
+  const [role, setRole] = useState("customer");
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -27,7 +25,7 @@ const Register = () => {
     bio: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Register:", { role, ...formData });
   };

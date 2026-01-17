@@ -15,7 +15,7 @@ const Login = () => {
     rememberMe: false,
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     // Handle login
     console.log("Login:", formData);
@@ -89,7 +89,7 @@ const Login = () => {
                 id="remember"
                 checked={formData.rememberMe}
                 onCheckedChange={(checked) =>
-                  setFormData({ ...formData, rememberMe: checked as boolean })
+                  setFormData({ ...formData, rememberMe: checked })
                 }
               />
               <Label htmlFor="remember" className="text-sm font-normal cursor-pointer">

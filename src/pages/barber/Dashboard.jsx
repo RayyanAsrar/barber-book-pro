@@ -97,7 +97,7 @@ const todayAppointments = [
   },
 ];
 
-const getStatusBadge = (status: string) => {
+const getStatusBadge = (status) => {
   switch (status) {
     case "confirmed":
       return <span className="status-badge status-confirmed">Confirmed</span>;
