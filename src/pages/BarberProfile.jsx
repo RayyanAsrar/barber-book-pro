@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   MapPin,
   Star,
@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 // Mock barber data
 const mockBarber = {
@@ -60,10 +61,13 @@ const generateTimeSlots = () => {
 
 const BarberProfile = () => {
   const { barberId } = useParams();
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const [selectedService, setSelectedService] = useState(null);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [selectedTime, setSelectedTime] = useState(null);
   const [timeSlots] = useState(generateTimeSlots());
+  const [isBooking, setIsBooking] = useState(false);
 
   const [customerDetails, setCustomerDetails] = useState({
     name: "",
@@ -78,6 +82,47 @@ const BarberProfile = () => {
 
   const canBook =
     selectedService && selectedDate && selectedTime && customerDetails.name && customerDetails.phone;
+
+  const handleConfirmBooking = async () => {
+    if (!canBook) return;
+    
+    setIsBooking(true);
+    
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    
+    const bookingData = {
+      barber: {
+        id: mockBarber.id,
+        name: mockBarber.name,
+        shopName: mockBarber.shopName,
+        location: mockBarber.location,
+        phone: mockBarber.phone,
+        image: mockBarber.image,
+      },
+      service: selectedServiceData,
+      date: selectedDate.toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      }),
+      time: selectedTime,
+      customer: {
+        name: customerDetails.name,
+        phone: customerDetails.phone,
+        email: customerDetails.email,
+        notes: customerDetails.notes,
+      },
+    };
+    
+    toast({
+      title: "Booking Confirmed!",
+      description: "Redirecting to confirmation page...",
+    });
+    
+    navigate("/booking-success", { state: bookingData });
+  };
 
   return (
     <div className="min-h-screen py-8">
@@ -320,8 +365,13 @@ const BarberProfile = () => {
                 </div>
               )}
 
-              <Button className="w-full" size="lg" disabled={!canBook}>
-                Confirm Booking
+              <Button 
+                className="w-full" 
+                size="lg" 
+                disabled={!canBook || isBooking}
+                onClick={handleConfirmBooking}
+              >
+                {isBooking ? "Confirming..." : "Confirm Booking"}
               </Button>
               <p className="text-xs text-muted-foreground text-center mt-3">
                 You'll receive a confirmation via SMS
